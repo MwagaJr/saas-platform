@@ -1,59 +1,132 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 Laravel 11 Multi-Tenant SaaS Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A scalable **Multi-Tenant SaaS Platform Backend** built with **Laravel 11**, designed for modern subscription-based applications. This project demonstrates enterprise-grade architecture including tenant isolation, role-based access control, API authentication, and billing readiness.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+✅ Multi-Tenant Architecture (Single Database, Tenant Isolation)  
+✅ Laravel 11 REST API  
+✅ Authentication with Sanctum  
+✅ Role & Permission Management  
+✅ Subscription & Plan Management  
+✅ Secure API Endpoints  
+✅ Activity Logging  
+✅ API Rate Limiting  
+✅ Swagger API Documentation  
+✅ Scalable Clean Architecture  
+✅ Stripe Billing Ready  
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🏗️ Architecture
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+This system uses **Single Database Multi-Tenancy**:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Each tenant (company/organization) has isolated data
+- All core tables include `tenant_id`
+- Global query scopes ensure automatic data separation
+- Middleware resolves active tenant per request
 
-## Laravel Sponsors
+This approach provides high performance and easier maintenance.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🛠️ Tech Stack
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Layer | Technology |
+|-------|------------|
+| Framework | Laravel 11 |
+| Language | PHP 8.2+ |
+| Database | MySQL |
+| Authentication | Laravel Sanctum |
+| Authorization | Spatie Permissions |
+| API Docs | Swagger (L5-Swagger) |
+| Cache / Queue | Redis |
+| Billing | Stripe (Optional) |
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📁 Project Structure
 
-## Code of Conduct
+saas-backend/
+├── app/
+│ ├── Http/
+│ ├── Models/
+│ ├── Services/
+│ ├── Traits/
+│ └── Repositories/
+├── routes/
+│ └── api.php
+├── database/
+│ └── migrations/
+├── docs/
+└── README.md
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## ⚙️ Installation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Clone Repository
 
-## License
+```bash
+git clone https://github.com/yourusername/saas-backend.git
+cd saas-backend
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2. Install Dependencies
+composer install
+
+3. Configure Environment
+cp .env.example .env
+php artisan key:generate
+
+
+Edit .env file:
+
+DB_DATABASE=saas_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+4. Run Migrations
+php artisan migrate
+
+5. Install Sanctum
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate
+
+6. Start Server
+php artisan serve
+
+
+Server will run at:
+
+http://127.0.0.1:8000
+
+🔐 Authentication
+
+This system uses Laravel Sanctum for API authentication.
+
+Login Flow
+
+User registers under a tenant
+
+User logs in
+
+API token is generated
+
+Token is used in headers:
+
+Authorization: Bearer YOUR_TOKEN
+
+🏢 Multi-Tenancy Implementation
+
+Tenant model represents organizations
+
+tenant_id is attached to user and business data
+
+TenantMiddleware identifies active tenant
+
+TenantScope filters all tenant data automatically
+
+
