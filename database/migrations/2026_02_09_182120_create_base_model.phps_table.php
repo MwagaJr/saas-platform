@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('base_model.phps', function (Blueprint $table) {
+        Schema::create('phps', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
         });
@@ -22,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('base_model.phps');
+        Schema::dropIfExists('phps');
     }
 };
