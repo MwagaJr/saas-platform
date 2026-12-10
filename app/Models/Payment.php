@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Payment extends Model
+/**
+ * Tenant-scoped: queries only return rows for the active tenant (see BaseModel).
+ */
+class Payment extends BaseModel
 {
-    //
+    protected $fillable = [
+        'tenant_id',
+    ];
 }

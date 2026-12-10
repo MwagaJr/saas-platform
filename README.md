@@ -1,132 +1,86 @@
-# 🚀 Laravel 11 Multi-Tenant SaaS Backend
+# Multi-Tenant SaaS Backend (Laravel)
 
-A scalable **Multi-Tenant SaaS Platform Backend** built with **Laravel 11**, designed for modern subscription-based applications. This project demonstrates enterprise-grade architecture including tenant isolation, role-based access control, API authentication, and billing readiness.
+The foundation of a multi-tenant SaaS backend built with **Laravel 12**. Each company (tenant) shares one database, while its data stays isolated through a `tenant_id` on every business table and a global query scope.
 
----
-
-## 📌 Features
-
-✅ Multi-Tenant Architecture (Single Database, Tenant Isolation)  
-✅ Laravel 11 REST API  
-✅ Authentication with Sanctum  
-✅ Role & Permission Management  
-✅ Subscription & Plan Management  
-✅ Secure API Endpoints  
-✅ Activity Logging  
-✅ API Rate Limiting  
-✅ Swagger API Documentation  
-✅ Scalable Clean Architecture  
-✅ Stripe Billing Ready  
+> **Status: in progress.** Tenant registration and the tenant-isolation layer are built. Customer, invoice and payment features are next (see the Planned section below).
 
 ---
 
-## 🏗️ Architecture
+## ✅ What's Built
 
-This system uses **Single Database Multi-Tenancy**:
-
-- Each tenant (company/organization) has isolated data
-- All core tables include `tenant_id`
-- Global query scopes ensure automatic data separation
-- Middleware resolves active tenant per request
-
-This approach provides high performance and easier maintenance.
+- **Tenant registration**: `POST /api/tenant/register` creates a company and its first admin user in a single database transaction
+- **Single-database multi-tenancy**:
+  - `tenant_id` foreign key on users, customers, invoices and payments
+  - `TenantScope` middleware resolves the signed-in user's tenant on each request
+  - `BaseModel` adds a global scope so tenant models (Customer, Invoice, Payment) only ever query the active tenant's rows
+- **Roles & permissions** via Spatie Laravel Permission: the seeder creates `super-admin`, `tenant-admin` and `staff`, and each company's first user becomes `tenant-admin`
+- **API authentication** package installed (Laravel Sanctum)
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | Laravel 11 |
-| Language | PHP 8.2+ |
-| Database | MySQL |
-| Authentication | Laravel Sanctum |
-| Authorization | Spatie Permissions |
-| API Docs | Swagger (L5-Swagger) |
-| Cache / Queue | Redis |
-| Billing | Stripe (Optional) |
+| Layer          | Technology                  |
+|----------------|-----------------------------|
+| Framework      | Laravel 12                  |
+| Language       | PHP 8.2+                    |
+| Database       | MySQL                       |
+| Authentication | Laravel Sanctum             |
+| Authorization  | Spatie Laravel Permission   |
 
 ---
 
-## 📁 Project Structure
+## 🏗️ Architecture
 
-saas-backend/
-├── app/
-│ ├── Http/
-│ ├── Models/
-│ ├── Services/
-│ ├── Traits/
-│ └── Repositories/
-├── routes/
-│ └── api.php
-├── database/
-│ └── migrations/
-├── docs/
-└── README.md
+```
+Request → auth:sanctum → TenantScope middleware (binds tenant_id)
+        → Controller → Model extending BaseModel
+        → global scope adds: WHERE tenant_id = <active tenant>
+```
+
+Each tenant's data is isolated automatically, so controllers don't need to filter by tenant themselves.
 
 ---
 
 ## ⚙️ Installation
 
-### 1. Clone Repository
-
 ```bash
-git clone https://github.com/yourusername/saas-backend.git
-cd saas-backend
-
-2. Install Dependencies
+git clone https://github.com/MwagaJr/saas-platform.git
+cd saas-platform
 composer install
-
-3. Configure Environment
 cp .env.example .env
 php artisan key:generate
+```
 
+Set the database credentials in `.env`, then:
 
-Edit .env file:
-
-DB_DATABASE=saas_db
-DB_USERNAME=root
-DB_PASSWORD=
-
-4. Run Migrations
-php artisan migrate
-
-5. Install Sanctum
-php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
-php artisan migrate
-
-6. Start Server
+```bash
+php artisan migrate --seed    # --seed creates the roles: super-admin, tenant-admin, staff
 php artisan serve
+```
 
+---
 
-Server will run at:
+## 🔌 Endpoints
 
-http://127.0.0.1:8000
+| Method | Endpoint               | Description |
+|--------|------------------------|-------------|
+| POST   | `/api/tenant/register` | Body: `company_name`, `name`, `email`, `password` → creates the tenant and its admin user |
 
-🔐 Authentication
+---
 
-This system uses Laravel Sanctum for API authentication.
+## 🧭 Planned
 
-Login Flow
+- Login / logout endpoints that issue Sanctum tokens
+- Customer CRUD (controller scaffolded) scoped to the active tenant
+- Invoices and payments with amounts, statuses and due dates
+- Subscription plans and Stripe billing
+- Activity logging, API rate limiting and Swagger documentation
+- Feature tests that prove tenants can't see each other's data
 
-User registers under a tenant
+---
 
-User logs in
+## 📌 Author
 
-API token is generated
-
-Token is used in headers:
-
-Authorization: Bearer YOUR_TOKEN
-
-🏢 Multi-Tenancy Implementation
-
-Tenant model represents organizations
-
-tenant_id is attached to user and business data
-
-TenantMiddleware identifies active tenant
-
-TenantScope filters all tenant data automatically
-
-
+Alex Mwaga, Full-Stack Developer (Laravel, React, Angular, Spring Boot)
+📧 alexmwaga17@gmail.com

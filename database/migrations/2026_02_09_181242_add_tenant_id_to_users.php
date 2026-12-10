@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Runs after the tenants table exists, so the foreign key works on MySQL too
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->foreignId('tenant_id')->nullable()->after('id')->constrained()->cascadeOnDelete();
         });
     }
 
@@ -22,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropConstrainedForeignId('tenant_id');
         });
     }
 };
